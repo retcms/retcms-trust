@@ -1,0 +1,45 @@
+# RET CMS — trust anchors
+
+Independent source for verifying RET CMS releases. This repository is separate from
+retcms.com on purpose: if the website were ever compromised, the values below would still
+let you tell a genuine installer from a forged one.
+
+## Release signing keys (Ed25519)
+
+Releases (`ret-cms-X.Y.Z.json`, `latest.json`, `index.json`) are signed offline. A release is
+valid if its signature verifies with **any** active key below. Fingerprint = SHA-256 of the raw
+32-byte public key.
+
+| key_id | role | public key (base64) | fingerprint |
+|---|---|---|---|
+| `release-primary-2026` | primary | `7wTZdxhzNOsfSqz0S56TP3Yv8On5hIMagzKQ6YYV7/0=` | `SHA256:098c9d9d22288476a98aeb2457eba9ee6a071a293df857f76bc1b2756767c58e` |
+| `release-backup-2026` | backup | `ougsjIxkJkNpisnA0hns3ttyFdJVpL4DUex1tKu2biI=` | `SHA256:4300fff70fe7772d64b7daec4f52abf29617d30d8573819bf9dae6be984f3d6c` |
+
+The backup key signs only during a key rotation or after loss or compromise of the primary key.
+Key changes are announced here and shipped in a release signed by a previous key.
+
+## install.sh
+
+`https://retcms.com/install.sh` is `tools/install.sh` from the latest release.
+
+| RET CMS | SHA-256 of install.sh |
+|---|---|
+| 0.21.0 | `4c864d6ad38cf3e98861f9885599bc28f2e6f9e5f8eb70d0875f912dbd1a7b37` |
+
+## Careful install
+
+Download the installer, check it, then run it:
+
+```sh
+curl -fsSL https://retcms.com/install.sh -o install.sh
+sha256sum install.sh              # must match the table above
+bash install.sh --keys            # fingerprints must match the key table above
+bash install.sh /var/www/example.com --db-name … --db-user … --host example.com \
+     --owner-login … --owner-email …            # plan; add --apply to install
+```
+
+Windows (PowerShell): `Get-FileHash install.sh -Algorithm SHA256`.
+
+The quick install (`curl -fsSL https://retcms.com/install.sh | bash -s -- …`) relies on HTTPS
+and on control of the retcms.com domain. Existing installations are protected more strongly:
+`tools/update.php` checks new releases with the keys already in the installed core.
