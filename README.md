@@ -26,6 +26,18 @@ Key changes are announced here and shipped in a release signed by a previous key
 |---|---|
 | 0.21.0 | `4c864d6ad38cf3e98861f9885599bc28f2e6f9e5f8eb70d0875f912dbd1a7b37` |
 
+## ret-setup.php
+
+`https://retcms.com/ret-setup.php` is `tools/ret-setup.php` from the latest release — a one-file
+installer for shared hosting. Check it before uploading:
+
+| RET CMS | SHA-256 of ret-setup.php |
+|---|---|
+| 0.25.1 | `4d0a0bf4f71d14260aeb872531c74f5da8382426b5173ceefcfb869458492835` |
+
+Windows (PowerShell): `Get-FileHash ret-setup.php -Algorithm SHA256`;
+`php ret-setup.php --keys` prints its key fingerprints (must match the key table above).
+
 ## Careful install
 
 Download the installer, check it, then run it:
