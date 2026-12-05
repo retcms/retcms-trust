@@ -4,6 +4,11 @@ Independent source for verifying RET CMS releases. This repository is separate f
 retcms.com on purpose: if the website were ever compromised, the values below would still
 let you tell a genuine installer from a forged one.
 
+New to RET CMS? Start at <https://retcms.com/> (getting started, downloads, licence).
+
+Checksum tables below list the release in which a file **last changed**. A row stays valid for
+all later releases until a newer row is added; `https://retcms.com/…` always serves the newest row.
+
 ## Release signing keys (Ed25519)
 
 Releases (`ret-cms-X.Y.Z.json`, `latest.json`, `index.json`) are signed offline. A release is
@@ -22,7 +27,7 @@ Key changes are announced here and shipped in a release signed by a previous key
 
 `https://retcms.com/install.sh` is `tools/install.sh` from the latest release.
 
-| RET CMS | SHA-256 of install.sh |
+| Since RET CMS | SHA-256 of install.sh |
 |---|---|
 | 0.21.0 | `4c864d6ad38cf3e98861f9885599bc28f2e6f9e5f8eb70d0875f912dbd1a7b37` |
 
@@ -31,7 +36,7 @@ Key changes are announced here and shipped in a release signed by a previous key
 `https://retcms.com/ret-setup.php` is `tools/ret-setup.php` from the latest release — a one-file
 installer for shared hosting. Check it before uploading:
 
-| RET CMS | SHA-256 of ret-setup.php |
+| Since RET CMS | SHA-256 of ret-setup.php |
 |---|---|
 | 0.25.1 | `4d0a0bf4f71d14260aeb872531c74f5da8382426b5173ceefcfb869458492835` |
 
