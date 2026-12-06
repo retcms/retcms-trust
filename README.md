@@ -45,6 +45,7 @@ installer for shared hosting. Check it before uploading:
 |---|---|
 | 0.25.1 | `4d0a0bf4f71d14260aeb872531c74f5da8382426b5173ceefcfb869458492835` |
 | 0.26.1 | `a475797bea89b77d2dfa5002ed9660ce77845d20b20f5bf2187607a16f34035b` |
+| 0.26.2 | `82bfc6ab52928fb6b0b3d56a66158d1ad7e1309096eebe26c69909db8c441e7a` |
 
 Windows (PowerShell): `Get-FileHash ret-setup.php -Algorithm SHA256`;
 `php ret-setup.php --keys` prints its key fingerprints (must match the key table above).
