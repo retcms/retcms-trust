@@ -27,6 +27,12 @@ valid if its signature verifies with **any** active key below. Fingerprint = SHA
 The backup key signs only during a key rotation or after loss or compromise of the primary key.
 Key changes are announced here and shipped in a release signed by a previous key.
 
+## How to read the checksum tables
+
+Rows are "since version": a file that did not change in a release keeps its earlier row. Compare with the
+**newest row not newer than the version you install** — e.g. RET CMS 0.26.2 with `install.sh` unchanged since
+0.26.1 → the 0.26.1 row.
+
 ## install.sh
 
 `https://retcms.com/install.sh` is `tools/install.sh` from the latest release.
@@ -46,6 +52,7 @@ installer for shared hosting. Check it before uploading:
 | 0.25.1 | `4d0a0bf4f71d14260aeb872531c74f5da8382426b5173ceefcfb869458492835` |
 | 0.26.1 | `a475797bea89b77d2dfa5002ed9660ce77845d20b20f5bf2187607a16f34035b` |
 | 0.26.2 | `82bfc6ab52928fb6b0b3d56a66158d1ad7e1309096eebe26c69909db8c441e7a` |
+| 0.26.3 | `18263f8eb00baa8c99094c76352cbb0eae78a14a644a2bc72866eb6a3a266077` |
 
 Windows (PowerShell): `Get-FileHash ret-setup.php -Algorithm SHA256`;
 `php ret-setup.php --keys` prints its key fingerprints (must match the key table above).
